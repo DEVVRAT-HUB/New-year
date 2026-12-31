@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0c0e13" />
+  <title>Pari — 2027 New Year Drop</title>
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --card: #151922;
+      --border: #283040;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #f43f5e;
+      --accent-soft: rgba(244, 63, 94, 0.14);
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b1626, var(--bg) 60%);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+    h1 { margin: 12px 0 6px; font-size: 24px; }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .box {
+      background: #0f131b;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .num { font-size: 22px; font-weight: 700; }
+    .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .lock-box { border-top: 1px solid var(--border); padding-top: 16px; }
+    input, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      margin-top: 10px;
+    }
+    input {
+      background: #0f131b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    button {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.08); }
+    .err { min-height: 20px; font-size: 13px; color: #fda4af; margin-top: 8px; }
+    #secret {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #0f131b;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      line-height: 1.7;
+    }
+    .ok { color: var(--ok); font-weight: 600; margin: 0 0 8px; }
+    .message { margin: 0; white-space: normal; overflow-wrap: anywhere; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #1b2230;
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+    }
+    .links { margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .links a { color: #fda4af; font-size: 13px; text-decoration: underline; }
+    .hint { color: var(--muted); font-size: 12px; margin: 12px 0 0; }
+    @media (max-width: 360px) {
+      .card { padding: 18px; }
+      .num { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="tag">2027 DROP • PARI</span>
+    <h1>Hey Pari, the clock is ticking.</h1>
+    <p class="sub">A little surprise unlocks on 1 January at 12:12 AM. Enter the code when the time comes.</p>
+
+    <section class="timer" aria-label="Countdown">
+      <div class="box"><div class="num" id="d">00</div><div class="lbl">DAYS</div></div>
+      <div class="box"><div class="num" id="h">00</div><div class="lbl">HOURS</div></div>
+      <div class="box"><div class="num" id="m">00</div><div class="lbl">MINS</div></div>
+      <div class="box"><div class="num" id="s">00</div><div class="lbl">SECS</div></div>
+    </section>
+
+    <section class="lock-box">
+      <label for="code" style="font-size:13px;color:var(--muted);">Unlock Code</label>
+      <input id="code" type="text" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit code" autocomplete="off" />
+      <button type="button" id="unlockButton">Unlock Locker</button>
+      <div id="err" class="err" role="status" aria-live="polite"></div>
+
+      <section id="secret" aria-live="polite">
+        <p class="ok">Unlocked — Welcome, Kuttu. ❤️</p>
+        <p class="message" id="custom-note">
+          Kuttu ❤️<br><br>
+          I know tu kabhi-kabhi mujhe lekar pareshan ho jaati hai. Kabhi-kabhi tujhe tension hone lagti hai ki kahin main tujhe chhodkar chala toh nahi jaaunga. But Kuttu, Babu, main hamesha tere saath hoon. ❤️<br><br>
+          Kaisi bhi problem ho, kaisi bhi pareshani ho, main hamesha tere saath khada rahunga. Maine tera haath pakda hai, Babu, aur main kabhi tera haath nahi chhodunga. Main kahin nahi jaa raha hoon, aur na hi tujhe kabhi akela chhodunga.<br><br>
+          Ab 2027 hai — ek naya saal aur ek nayi shuruaat. Jo do baatein peeche ho chuki hain, unhe wahin chhod dete hain. Un baaton ko baar-baar sochkar pareshan hone ke bajaye, ab hum fresh start karte hain. Purani chhoti-moti baatein bhoolkar aage badhte hain.<br><br>
+          Aur Babu, agar aaj tak meri kisi baat se tujhe bura laga ho, ya meri wajah se kabhi tujhe pareshani hui ho, toh I'm genuinely sorry. Main future mein in cheezon ka dhyaan rakhunga aur khud ko improve karunga, taaki meri taraf se tujhe kabhi koi pareshani ya insecurity feel na ho.<br><br>
+          Main hamesha har tarah se tere saath rahunga. Emotional support ho ya koi mushkil, koi bhi situation ho — jitna aur jis tarah se main tujhe support kar sakta hoon, main hamesha karunga.<br><br>
+          Aur agar kabhi meri taraf se koi aisi baat ho jisse tujhe insecurity feel ho, toh please mujhe confront kar dena. Mujhse khulkar baat karna. Main teri baat samjhunga aur uss cheez ko apne andar genuinely improve karunga. Tujhe akele pareshan hone ki bilkul zaroorat nahi hai.<br><br>
+          Toh ab ye chhoti-moti baatein lekar ghabrana aur pareshan hona chhod de, Babu. Koi baat nahi hai. Main yahin hoon, tere saath hoon.<br><br>
+          No matter what happens, I'm not going anywhere. I'll always stand by you. I'll always be there for you.<br><br>
+          I always love you. ❤️<br><br>
+          Labbu, Labbu Kuttu, Kuttu Labbu! ❤️ Pareshan mat hona kabhi bhi mujhe lekar. Tera haath pakda hai toh saath bhi nibhaunga.<br><br>
+          Nayi shuruaat, nayi yaadein aur hum dono.<br><br>
+          <strong>And once again, Happy New Year 2027, Kuttu! ❤️🥹</strong>
+        </p>
+        <div class="chips">
+          <span class="chip">Coffee &amp; Drive</span>
+          <span class="chip">Movie Night</span>
+          <span class="chip">Street Food Hop</span>
+        </div>
+        <!-- Add your real links below when you have them. Remove the comment markers to show them.
+        <div class="links">
+          <a href="YOUR_PLAYLIST_URL" target="_blank" rel="noopener noreferrer">Our Playlist</a>
+          <a href="YOUR_DRIVE_URL" target="_blank" rel="noopener noreferrer">Our Photos</a>
+        </div>
+        -->
+      </section>
+      <p class="hint">A little reminder: this is a sweet surprise, not a secure/private vault.</p>
+    </section>
+  </main>
+
+  <script>
+    // Client-side display lock only; this code is visible in the page source.
+    const UNLOCK_CODE = "0606";
+    const TARGET_MS = new Date("2027-01-01T00:12:00+05:30").getTime();
+
+    function tick() {
+      const diff = Math.max(0, TARGET_MS - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("d").textContent = String(d).padStart(2, "0");
+      document.getElementById("h").textContent = String(h).padStart(2, "0");
+      document.getElementById("m").textContent = String(m).padStart(2, "0");
+      document.getElementById("s").textContent = String(s).padStart(2, "0");
+    }
+
+    function unlock() {
+      const input = document.getElementById("code").value.trim();
+      const err = document.getElementById("err");
+      const secret = document.getElementById("secret");
+
+      if (Date.now() < TARGET_MS) {
+        err.textContent = "Not yet, Kuttu. Come back at 12:12 AM on 1 January. ❤️";
+        secret.style.display = "none";
+        return;
+      }
+
+      if (input === UNLOCK_CODE) {
+        err.textContent = "";
+        secret.style.display = "block";
+      } else {
+        err.textContent = "That code isn't right. Try again, Kuttu. ❤️";
+        secret.style.display = "none";
+      }
+    }
+
+    document.getElementById("unlockButton").addEventListener("click", unlock);
+    document.getElementById("code").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") unlock();
+    });
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
